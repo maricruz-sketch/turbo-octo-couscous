@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog EPC | Efficient Plastic Colors</title>
+<meta name="description" content="Datos curiosos, tendencias y todo sobre la industria del plástico y masterbatch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --blue:    #0f3fa6;
+  --blue2:   #1a56d6;
+  --blue-lt: #e8effe;
+  --red:     #e8192c;
+  --red-dk:  #b80f1e;
+  --yellow:  #f5c800;
+  --yellow2: #ffda2d;
+  --dark:    #0d1526;
+  --white:   #ffffff;
+  --gray:    #f0f3f9;
+  --text:    #1e2a40;
+  --muted:   #6b7a9a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ── NAVBAR ── */
+#NAV {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  background: #fff;
+  border-bottom: 2px solid var(--gray);
+  transition: all .3s ease;
+}
+#NAV.scrolled {
+  box-shadow: 0 4px 24px rgba(15,63,166,.12);
+  border-bottom-color: var(--blue2);
+}
+.nav-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-logo img { height: 46px; width: auto; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all .25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--blue);
+  background: var(--blue-lt);
+}
+.nav-cta {
+  background: var(--red);
+  color: #fff !important;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .84rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all .28s ease;
+  white-space: nowrap;
+}
+.nav-cta:hover {
+  background: var(--red-dk) !important;
+  box-shadow: 0 6px 20px rgba(232,25,44,.35);
+  transform: translateY(-1px);
+}
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+.nav-burger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--blue);
+  border-radius: 2px;
+  transition: all .28s ease;
+}
+
+/* ── HERO BLOG ── */
+.blog-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--dark);
+  padding-top: 68px;
+}
+.blog-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d1526 0%, #0f3fa6 60%, #e8192c 100%);
+  opacity: .9;
+}
+.blog-hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(245,200,0,.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(232,25,44,.15) 0%, transparent 50%);
+}
+.blog-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.blog-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 24px 70px;
+  width: 100%;
+}
+.blog-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,200,0,.15);
+  border: 1px solid rgba(245,200,0,.4);
+  padding: 5px 16px;
+  border-radius: 99px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--yellow);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.blog-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: .95;
+  color: #fff;
+  margin-bottom: 18px;
+  letter-spacing: .02em;
+}
+.blog-hero h1 .t-red { color: var(--red); }
+.blog-hero h1 .t-yellow { color: var(--yellow); }
+.blog-hero-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,.65);
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 32px;
+}
+.blog-hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  color: var(--yellow);
+  line-height: 1;
+}
+.stat-label {
+  font-size: .75rem;
+  color: rgba(255,255,255,.5);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  background: #fff;
+  border-bottom: 1px solid #e5eaf4;
+  position: sticky;
+  top: 68px;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(15,63,166,.06);
+}
+.filter-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-wrap::-webkit-scrollbar { display: none; }
+.filter-btn {
+  white-space: nowrap;
+  padding: 6px 18px;
+  border-radius: 99px;
+  border: 1.5px solid #dde3f0;
+  background: transparent;
+  font-family: 'Outfit', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .22s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-btn:hover {
+  border-color: var(--blue2);
+  color: var(--blue2);
+  background: var(--blue-lt);
+}
+.filter-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.filter-btn i { font-size: .75rem; }
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── FEATURED POST ── */
+.featured-section {
+  padding: 70px 0 0;
+}
+.featured-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: rgba(232,25,44,.07);
+  border: 1px solid rgba(232,25,44,.2);
+  padding: 5px 14px;
+  border-radius: 99px;
+  margin-bottom: 24px;
+}
+.featured-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--dark);
+  box-shadow: 0 24px 80px rgba(13,21,38,.25);
+  min-height: 480px;
+}
+.featured-img {
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+}
+.featured-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.featured-card:hover .featured-img img {
+  transform: scale(1.04);
+}
+.featured-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 60%, rgba(13,21,38,.6) 100%);
+}
+.feat-emoji-badge {
+  position: absolute;
+  top: 20px; left: 20px;
+  width: 54px; height: 54px;
+  background: var(--yellow);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 8px 24px rgba(245,200,0,.4);
+}
+.featured-body {
+  padding: 50px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.feat-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  background: rgba(245,200,0,.12);
+  border: 1px solid rgba(245,200,0,.3);
+  padding: 5px 14px;
+  border-radius: 99px;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.featured-body h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+.featured-body p {
+  color: rgba(255,255,255,.6);
+  line-height: 1.75;
+  font-size: .95rem;
+  margin-bottom: 32px;
+}
+.feat-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.feat-meta span {
+  font-size: .8rem;
+  color: rgba(255,255,255,.4);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.feat-meta i { color: var(--yellow); font-size: .7rem; }
+.btn-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--red);
+  color: #fff;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: .9rem;
+  width: fit-content;
+  transition: all .3s ease;
+}
+.btn-read:hover {
+  background: var(--red-dk);
+  box-shadow: 0 10px 30px rgba(232,25,44,.35);
+  transform: translateY(-2px);
+}
+.btn-read i { transition: transform .3s ease; }
+.btn-read:hover i { transform: translateX(4px); }
+
+/* ── DATO CURIOSO TICKER ── */
+.ticker-bar {
+  background: var(--yellow);
+  padding: 12px 0;
+  overflow: hidden;
+  margin: 50px 0;
+}
+.ticker-inner {
+  display: flex;
+  gap: 60px;
+  animation: ticker-scroll 30s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ticker-item i { color: var(--blue); font-size: .8rem; }
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── BLOG GRID ── */
+.blog-grid-section { padding: 0 0 80px; }
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.section-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--dark);
+  line-height: 1;
+}
+.section-header h2 em { font-style: normal; color: var(--blue); }
+.section-header p { color: var(--muted); font-size: .9rem; max-width: 320px; line-height: 1.6; }
+.view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: .88rem;
+  border: 2px solid var(--blue-lt);
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all .25s ease;
+  white-space: nowrap;
+}
+.view-all:hover {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ── POST CARD ── */
+.post-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #eef1f8;
+  transition: all .35s cubic-bezier(.4,0,.2,1);
+  display: flex;
+  flex-direction: column;
+}
+.post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(15,63,166,.12);
+  border-color: var(--blue2);
+}
+.card-img {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+.card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.post-card:hover .card-img img {
+  transform: scale(1.06);
+}
+.card-cat {
+  position: absolute;
+  top: 14px; left: 14px;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+.cat-blue { background: rgba(15,63,166,.85); color: #fff; }
+.cat-red { background: rgba(232,25,44,.85); color: #fff; }
+.cat-yellow { background: rgba(245,200,0,.9); color: var(--dark); }
+.cat-dark { background: rgba(13,21,38,.85); color: #fff; }
+.cat-green { background: rgba(16,185,129,.85); color: #fff; }
+
+.card-emoji {
+  position: absolute;
+  bottom: -18px; right: 16px;
+  width: 44px; height: 44px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  border: 2px solid #eef1f8;
+}
+.card-body {
+  padding: 28px 24px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.card-meta span {
+  font-size: .78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-meta i { font-size: .68rem; color: var(--blue2); }
+.card-body h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.45;
+  margin-bottom: 10px;
+  transition: color .2s ease;
+}
+.post-card:hover .card-body h3 { color: var(--blue); }
+.card-body p {
+  font-size: .87rem;
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 20px;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #eef1f8;
+}
+.card-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.author-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--blue-lt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+.card-read-btn {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap .2s ease;
+}
+.post-card:hover .card-read-btn { gap: 8px; color: var(--red); }
+
+/* ── DATO CURIOSO CARDS (big feature) ── */
+.curiosity-section {
+  background: var(--gray);
+  padding: 70px 0;
+}
+.curiosity-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+.curiosity-card {
+  border-radius: 18px;
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.curiosity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.15);
+}
+.cc-dark { background: var(--dark); }
+.cc-blue { background: var(--blue); }
+.cc-yellow { background: var(--yellow); }
+.cc-red { background: var(--red); }
+.cc-light { background: #fff; border: 1.5px solid #eef1f8; }
+
+.curiosity-card.big { grid-row: span 2; padding: 44px 40px; }
+
+.cc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+.cc-dark .cc-num, .cc-blue .cc-num { color: rgba(255,255,255,.15); }
+.cc-yellow .cc-num { color: rgba(13,21,38,.1); }
+.cc-red .cc-num { color: rgba(255,255,255,.15); }
+.cc-light .cc-num { color: rgba(15,63,166,.1); }
+
+.cc-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.cc-dark .cc-icon { background: rgba(255,255,255,.1); color: var(--yellow); }
+.cc-blue .cc-icon { background: rgba(255,255,255,.15); color: var(--yellow2); }
+.cc-yellow .cc-icon { background: rgba(13,21,38,.1); color: var(--dark); }
+.cc-red .cc-icon { background: rgba(255,255,255,.15); color: #fff; }
+.cc-light .cc-icon { background: var(--blue-lt); color: var(--blue); }
+
+.cc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.cc-dark .cc-title, .cc-blue .cc-title, .cc-red .cc-title { color: #fff; }
+.cc-yellow .cc-title { color: var(--dark); }
+.cc-light .cc-title { color: var(--dark); }
+
+.cc-text {
+  font-size: .88rem;
+  line-height: 1.7;
+}
+.cc-dark .cc-text, .cc-blue .cc-text, .cc-red .cc-text { color: rgba(255,255,255,.65); }
+.cc-yellow .cc-text { color: rgba(13,21,38,.65); }
+.cc-light .cc-text { color: var(--muted); }
+
+.cc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 99px;
+  width: fit-content;
+  margin-top: auto;
+}
+.cc-dark .cc-tag, .cc-blue .cc-tag { background: rgba(255,255,255,.1); color: rgba(255,255,255,.6); }
+.cc-yellow .cc-tag { background: rgba(13,21,38,.1); color: rgba(13,21,38,.6); }
+.cc-red .cc-tag { background: rgba(255,255,255,.15); color: rgba(255,255,255,.7); }
+.cc-light .cc-tag { background: var(--blue-lt); color: var(--blue); }
+
+/* ── NEWSLETTER BANNER ── */
+.newsletter-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--blue) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.newsletter-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(245,200,0,.12) 0%, transparent 70%);
+}
+.newsletter-section::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -50px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,25,44,.1) 0%, transparent 70%);
+}
+.newsletter-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.newsletter-text h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.newsletter-text h2 span { color: var(--yellow); }
+.newsletter-text p {
+  color: rgba(255,255,255,.6);
+  line-height: 1.7;
+  font-size: .95rem;
+}
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.newsletter-form input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .25s ease;
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,.35); }
+.newsletter-form input:focus { border-color: var(--yellow); }
+.newsletter-form button {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  background: var(--yellow);
+  color: var(--dark);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .28s ease;
+}
+.newsletter-form button:hover {
+  background: var(--yellow2);
+  box-shadow: 0 10px 30px rgba(245,200,0,.35);
+  transform: translateY(-2px);
+}
+.privacy-note {
+  font-size: .75rem;
+  color: rgba(255,255,255,.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.privacy-note i { font-size: .7rem; }
+
+/* ── MORE POSTS ── */
+.more-posts-section { padding: 70px 0 90px; }
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #eef1f8;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #eef1f8;
+  margin-top: 40px;
+}
+.post-list-item {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 28px;
+  background: #fff;
+  transition: all .25s ease;
+  text-decoration: none;
+}
+.post-list-item:hover {
+  background: var(--blue-lt);
+}
+.post-list-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: #dde3f0;
+  line-height: 1;
+}
+.post-list-item:hover .post-list-num { color: var(--blue2); }
+.post-list-info h4 {
+  font-size: .98rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+  transition: color .2s ease;
+}
+.post-list-item:hover .post-list-info h4 { color: var(--blue); }
+.post-list-info p {
+  font-size: .82rem;
+  color: var(--muted);
+}
+.post-list-arrow {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .8rem;
+  transition: all .25s ease;
+  flex-shrink: 0;
+}
+.post-list-item:hover .post-list-arrow {
+  background: var(--blue);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  padding: 60px 0 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 30px;
+}
+.footer-brand img { height: 40px; margin-bottom: 16px; }
+.footer-brand p {
+  font-size: .85rem;
+  color: rgba(255,255,255,.45);
+  line-height: 1.7;
+  max-width: 280px;
+}
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.5);
+  font-size: .85rem;
+  transition: all .25s ease;
+}
+.social-btn:hover {
+  background: var(--blue2);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.footer-col h4 {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a {
+  font-size: .87rem;
+  color: rgba(255,255,255,.55);
+  transition: color .2s ease;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.footer-col ul a:hover { color: var(--yellow); }
+.footer-col ul a i { font-size: .7rem; color: var(--blue2); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p { font-size: .8rem; color: rgba(255,255,255,.3); }
+.footer-bottom a { color: var(--yellow); }
+
+/* ── MOBILE MENU ── */
+.mob-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.mob-menu.open { opacity: 1; pointer-events: all; }
+.mob-menu .mm-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: rgba(255,255,255,.08);
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mob-menu a {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: rgba(255,255,255,.8);
+  letter-spacing: .06em;
+  transition: all .22s ease;
+}
+.mob-menu a:hover { color: var(--yellow); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .posts-grid { grid-template-columns: repeat(2, 1fr); }
+  .curiosity-grid { grid-template-columns: 1fr 1fr; }
+  .curiosity-card.big { grid-row: auto; }
+  .newsletter-inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .featured-card { grid-template-columns: 1fr; }
+  .featured-img { min-height: 280px; }
+  .featured-img-overlay { background: linear-gradient(0deg, rgba(13,21,38,.8) 40%, transparent 100%); }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  .posts-grid { grid-template-columns: 1fr; }
+  .curiosity-grid { grid-template-columns: 1fr; }
+  .filter-wrap { gap: 6px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .blog-hero-stats { gap: 20px; }
+  .post-list-item { grid-template-columns: 60px 1fr auto; gap: 16px; padding: 16px 20px; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="NAV">
+  <div class="nav-wrap">
+    <a href="https://efficientplasticolors.com" class="nav-logo">
+      <img src="https://efficientplasticolors.com/wp-content/uploads/2025/03/Recurso-17-scaled.png"
+           onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'font-family:Bebas Neue,sans-serif;font-size:1.4rem;color:#0f3fa6;letter-spacing:.05em\'>EPC</span>'"
+           alt="Efficient Plastic Colors">
+    </a>
+    <ul class="nav-links">
+      <li><a href="https://efficientplasticolors.com">Inicio</a></li>
+      <li><a href="https://efficientplasticolors.com/#quienes">Quiénes Somos</a></li>
+      <li><a href="https://efficientplasticolors.com/#productos">Productos</a></li>
+      <li><a href="#" class="active">Blog</a></li>
+      <li><a href="https://efficientplasticolors.com/#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://efficientplasticolors.com/#contacto" class="nav-cta">
+      <i class="fa-solid fa-flask"></i> Solicitar Muestra
+    </a>
+    <button class="nav-burger" id="burgerBtn" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mm-close" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+  <a href="https://efficientplasticolors.com">Inicio</a>
+  <a href="https://efficientplasticolors.com/#quienes">Quiénes Somos</a>
+  <a href="https://efficientplasticolors.com/#productos">Productos</a>
+  <a href="#">Blog</a>
+  <a href="https://efficientplasticolors.com/#contacto">Contacto</a>
+</div>
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+  <div class="blog-hero-bg"></div>
+  <div class="blog-hero-pattern"></div>
+  <div class="blog-hero-grid"></div>
+  <div class="blog-hero-content">
+    <div class="blog-pill"><i class="fa-solid fa-circle" style="font-size:.4rem;animation:epc-blink 1.8s infinite"></i> Nuevo artículo cada semana</div>
+    <h1>EL MUNDO<br><span class="t-red">OCULTO</span><br>DEL <span class="t-yellow">PLÁSTICO</span></h1>
+    <p class="blog-hero-sub">Datos que sorprenden, tendencias que importan y la ciencia detrás del color en la industria plástica. Todo lo que necesitas saber.</p>
+    <div class="blog-hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">380M+</span>
+        <span class="stat-label">Ton plástico/año</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">40K</span>
+        <span class="stat-label">Colores posibles</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">24h</span>
+        <span class="stat-label">Entrega en CDMX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-wrap">
+    <button class="filter-btn active" data-filter="todos"><i class="fa-solid fa-border-all"></i> Todos</button>
+    <button class="filter-btn" data-filter="color"><i class="fa-solid fa-palette"></i> Color & Pigmento</button>
+    <button class="filter-btn" data-filter="masterbatch"><i class="fa-solid fa-flask"></i> Masterbatch</button>
+    <button class="filter-btn" data-filter="sustentabilidad"><i class="fa-solid fa-leaf"></i> Sustentabilidad</button>
+    <button class="filter-btn" data-filter="industria"><i class="fa-solid fa-industry"></i> Industria</button>
+    <button class="filter-btn" data-filter="curiosos"><i class="fa-solid fa-lightbulb"></i> Datos Curiosos</button>
+    <button class="filter-btn" data-filter="aditivos"><i class="fa-solid fa-gear"></i> Aditivos</button>
+  </div>
+</div>
+
+<!-- FEATURED POST -->
+<section class="featured-section">
+  <div class="container">
+    <div class="featured-label"><i class="fa-solid fa-fire"></i> Artículo Destacado</div>
+    <div class="featured-card">
+      <div class="featured-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Colores plástico">
+        <div class="featured-img-overlay"></div>
+        <div class="feat-emoji-badge">🎨</div>
+      </div>
+      <div class="featured-body">
+        <div class="feat-category"><i class="fa-solid fa-sparkles"></i> Color & Ciencia</div>
+        <h2>¿Por qué el mismo color puede verse diferente en dos plásticos idénticos?</h2>
+        <p>El secreto está en la morfología del polímero, la temperatura de proceso y la concentración del pigmento. Descubre cómo la física del color puede cambiar radicalmente con cada resina.</p>
+        <div class="feat-meta">
+          <span><i class="fa-regular fa-clock"></i> 8 min de lectura</span>
+          <span><i class="fa-regular fa-calendar"></i> Mar 2026</span>
+          <span><i class="fa-regular fa-eye"></i> 4.2k vistas</span>
+        </div>
+        <a href="https://www.mexpolimeros.com/master-batch.html" target="_blank" class="btn-read">
+          Leer artículo <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER DE DATOS CURIOSOS -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="tickerInner">
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> El plástico tarda hasta 1,000 años en degradarse en un relleno sanitario</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> Solo el 9% del plástico producido en la historia ha sido reciclado</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> El masterbatch puede reducir hasta un 40% el desperdicio de pigmento</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> México es el 2° productor de plástico en Latinoamérica</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> Un 1% de masterbatch puede colorear 100 kg de resina base</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> El embalaje representa el 36% del uso total de plástico mundial</div>
+    <!-- duplicado para loop sin pausa -->
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> El plástico tarda hasta 1,000 años en degradarse en un relleno sanitario</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> Solo el 9% del plástico producido en la historia ha sido reciclado</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> El masterbatch puede reducir hasta un 40% el desperdicio de pigmento</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> México es el 2° productor de plástico en Latinoamérica</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> Un 1% de masterbatch puede colorear 100 kg de resina base</div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-info"></i> El embalaje representa el 36% del uso total de plástico mundial</div>
+  </div>
+</div>
+
+<!-- BLOG GRID -->
+<section class="blog-grid-section" id="seccion-articulos">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>ARTÍCULOS <em>RECIENTES</em></h2>
+        <p>Lo último en ciencia, color y tecnología para la industria del plástico.</p>
+      </div>
+      <a href="https://efficientplasticolors.com/#productos" target="_blank" class="view-all">
+        Ver todos <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="posts-grid">
+
+      <!-- Card 1 -->
+      <article class="post-card" data-category="masterbatch" onclick="window.open('https://www.elempaque.com/noticias/%C2%BFc%C3%B3mo-elegir-el-masterbatch-adecuado-para-su-aplicaci%C3%B3n','_blank')" style="cursor:pointer">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80" alt="Masterbatch">
+          <span class="card-cat cat-blue">Masterbatch</span>
+          <div class="card-emoji">🧪</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span><i class="fa-regular fa-clock"></i> 5 min</span>
+            <span><i class="fa-regular fa-calendar"></i> Feb 2026</span>
+          </div>
+          <h3>Masterbatch blanco: el ingrediente invisible que define la calidad final</h3>
+          <p>El dióxido de titanio (TiO₂) en el concentrado blanco no solo aporta opacidad — determina resistencia UV, brillo y textura superficial.</p>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">EPC</div>
+              Equipo EPC
+            </div>
+            <span class="card-read-btn">Leer <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="post-card" data-category="sustentabilidad" onclick="window.open('https://formaspackgroup.com/masterbatch-el-arte-de-colorear-y-mejorar-plasticos/','_blank')" style="cursor:pointer">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=600&q=80" alt="Reciclaje plástico">
+          <span class="card-cat cat-green">Sustentabilidad</span>
+          <div class="card-emoji">♻️</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span><i class="fa-regular fa-clock"></i> 7 min</span>
+            <span><i class="fa-regular fa-calendar"></i> Feb 2026</span>
+          </div>
+          <h3>Plástico reciclado + masterbatch: cómo lograr colores vivos en material PCR</h3>
+          <p>El material post-consumo tiene desafíos únicos de coloración. Te explicamos las fórmulas y concentraciones que funcionan mejor.</p>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">EPC</div>
+              Equipo EPC
+            </div>
+            <span class="card-read-btn">Leer <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="post-card" data-category="aditivos" onclick="window.open('https://www.agama.com.mx','_blank')" style="cursor:pointer">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80" alt="Aditivos plástico">
+          <span class="card-cat cat-yellow">Aditivos</span>
+          <div class="card-emoji">⚡</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span><i class="fa-regular fa-clock"></i> 4 min</span>
+            <span><i class="fa-regular fa-calendar"></i> Ene 2026</span>
+          </div>
+          <h3>Deslizantes y antiblock: la diferencia entre film que funciona y film que no</h3>
+          <p>Una concentración incorrecta de aditivo puede arruinar miles de metros de film flexible. Aprende a calcular la dosis exacta.</p>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">EPC</div>
+              Equipo EPC
+            </div>
+            <span class="card-read-btn">Leer <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="post-card" data-category="curiosos color" onclick="window.open('https://chemlogis.com/como-agregar-color-o-aditivos-a-un-plastico-la-respuesta-puede-ser-masterbatch/','_blank')" style="cursor:pointer">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=80" alt="Color psicología">
+          <span class="card-cat cat-red">Datos Curiosos</span>
+          <div class="card-emoji">🧠</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span><i class="fa-regular fa-clock"></i> 6 min</span>
+            <span><i class="fa-regular fa-calendar"></i> Ene 2026</span>
+          </div>
+          <h3>El color que más vende: psicología del packaging y la ciencia del pigmento</h3>
+          <p>El rojo aumenta el apetito, el azul genera confianza y el negro comunica lujo. Pero la química del pigmento detrás es aún más fascinante.</p>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">EPC</div>
+              Equipo EPC
+            </div>
+            <span class="card-read-btn">Leer <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="post-card" data-category="industria masterbatch" onclick="window.open('https://www.interempresas.net/Plastico/111679-Aditivos-y-masterbatches-tipos-funciones-y-aplicaciones.html','_blank')" style="cursor:pointer">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" alt="Industria automotriz">
+          <span class="card-cat cat-dark">Industria</span>
+          <div class="card-emoji">🚗</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span><i class="fa-regular fa-clock"></i> 9 min</span>
+            <span><i class="fa-regular fa-calendar"></i> Dic 2025</span>
+          </div>
+          <h3>Masterbatch en la industria automotriz: resistencia a 120°C y rayos UV</h3>
+          <p>Los interiores de autos requieren colorantes que soporten altas temperaturas, luz solar intensa y ciclos de limpieza agresivos durante años.</p>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">EPC</div>
+              Equipo EPC
+            </div>
+            <span class="card-read-btn">Leer <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="post-card" data-category="color curiosos" onclick="window.open('https://deltatecnic.com/es/guia-completa-del-masterbatch/','_blank')" style="cursor:pointer">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=80" alt="Tendencias 2026">
+          <span class="card-cat cat-blue">Tendencias</span>
+          <div class="card-emoji">🔮</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span><i class="fa-regular fa-clock"></i> 5 min</span>
+            <span><i class="fa-regular fa-calendar"></i> Dic 2025</span>
+          </div>
+          <h3>Tendencias de color en plásticos para 2026: lo que dicen Pantone y el mercado</h3>
+          <p>Tonos terrosos, azules marinos profundos y verde salvia dominarán el packaging premium. ¿Está tu línea de producción lista?</p>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">EPC</div>
+              Equipo EPC
+            </div>
+            <span class="card-read-btn">Leer <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DATOS CURIOSOS SECTION -->
+<section class="curiosity-section" id="seccion-datos-curiosos">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>💡 DATOS QUE TE <em>VAN A VOLAR</em> LA MENTE</h2>
+        <p>La industria del plástico está llena de cifras y hechos que nadie te contó.</p>
+      </div>
+    </div>
+    <div class="curiosity-grid">
+
+      <div class="curiosity-card cc-dark big">
+        <div class="cc-num">01</div>
+        <div class="cc-icon"><i class="fa-solid fa-earth-americas"></i></div>
+        <div class="cc-title">Se producen 400 millones de toneladas de plástico cada año en el mundo</div>
+        <div class="cc-text">Si apiláramos toda esa producción anual, tendríamos una torre más alta que la distancia de la Tierra a la Luna. El plástico no es solo un material — es la columna vertebral de la economía global moderna.</div>
+        <a href="https://www.mexpolimeros.com/master-batch.html" target="_blank" class="cc-tag"><i class="fa-solid fa-arrow-right"></i> Leer más</a>
+      </div>
+
+      <div class="curiosity-card cc-yellow">
+        <div class="cc-num">02</div>
+        <div class="cc-icon"><i class="fa-solid fa-droplet"></i></div>
+        <div class="cc-title">1 gota de pigmento puede colorear 10,000 piezas</div>
+        <div class="cc-text">La eficiencia del masterbatch concentrado es extraordinaria: ratios de 1:100 son comunes en la industria.</div>
+        <a href="https://www.elempaque.com/es/noticias/como-elegir-el-masterbatch-adecuado-para-su-aplicacion" target="_blank" class="cc-tag"><i class="fa-solid fa-arrow-right"></i> Ver datos</a>
+      </div>
+
+      <div class="curiosity-card cc-blue">
+        <div class="cc-num">03</div>
+        <div class="cc-icon"><i class="fa-solid fa-thermometer-half"></i></div>
+        <div class="cc-title">Algunos pigmentos son estables a 320°C</div>
+        <div class="cc-text">Los pigmentos inorgánicos de alta performance resisten temperaturas extremas en procesos de inyección técnica.</div>
+        <a href="https://deltatecnic.com/es/guia-completa-del-masterbatch/" target="_blank" class="cc-tag"><i class="fa-solid fa-arrow-right"></i> Ver datos</a>
+      </div>
+
+      <div class="curiosity-card cc-red">
+        <div class="cc-num">04</div>
+        <div class="cc-icon"><i class="fa-solid fa-recycle"></i></div>
+        <div class="cc-title">Solo el 9% del plástico histórico ha sido reciclado</div>
+        <div class="cc-text">El 91% restante terminó en rellenos sanitarios, incinerado o en el medio ambiente. El masterbatch biodegradable busca cambiar esta historia.</div>
+        <a href="https://formaspackgroup.com/masterbatch-el-arte-de-colorear-y-mejorar-plasticos/" target="_blank" class="cc-tag"><i class="fa-solid fa-arrow-right"></i> Saber más</a>
+      </div>
+
+      <div class="curiosity-card cc-light">
+        <div class="cc-num">05</div>
+        <div class="cc-icon"><i class="fa-solid fa-palette"></i></div>
+        <div class="cc-title">Existen más de 40,000 combinaciones de color posibles</div>
+        <div class="cc-text">Con las bases primarias de pigmento y diferentes carriers, la paleta disponible para la industria plástica es prácticamente infinita.</div>
+        <a href="https://chemlogis.com/como-agregar-color-o-aditivos-a-un-plastico-la-respuesta-puede-ser-masterbatch/" target="_blank" class="cc-tag"><i class="fa-solid fa-arrow-right"></i> Explorar</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2>MANTENTE AL DÍA CON<br><span>EL MUNDO DEL PLÁSTICO</span></h2>
+        <p>Cada semana enviamos el dato más curioso de la industria, guías técnicas y las tendencias de color que van a dominar el mercado. Sin spam, prometido.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="text" placeholder="Tu nombre">
+        <input type="email" placeholder="tu@empresa.com">
+        <button type="button">
+          <i class="fa-solid fa-paper-plane"></i> Suscribirme gratis
+        </button>
+        <p class="privacy-note"><i class="fa-solid fa-lock"></i> Nunca compartiremos tus datos. Cancelar cuando quieras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÁS ARTÍCULOS (lista) -->
+<section class="more-posts-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>MÁS ARTÍCULOS <em>TÉCNICOS</em></h2>
+        <p>Guías detalladas para profesionales de la industria plástica.</p>
+      </div>
+      <a href="https://efficientplasticolors.com/#productos" target="_blank" class="view-all">
+        Ver archivo completo <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="posts-list">
+      <a href="https://deltatecnic.com/es/guia-completa-del-masterbatch/" target="_blank" class="post-list-item">
+        <div class="post-list-num">06</div>
+        <div class="post-list-info">
+          <h4>Guía completa: cómo elegir el carrier correcto para tu resina base</h4>
+          <p>LLDPE, LDPE, PP, PS — cada polímero necesita su carrier específico. 12 min · Técnico</p>
+        </div>
+        <div class="post-list-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="https://www.interempresas.net/Plastico/111679-Aditivos-y-masterbatches-tipos-funciones-y-aplicaciones.html" target="_blank" class="post-list-item">
+        <div class="post-list-num">07</div>
+        <div class="post-list-info">
+          <h4>Negros de humo vs negros orgánicos: ¿cuál usar y cuándo?</h4>
+          <p>La diferencia de precio es del 300%, pero el rendimiento puede justificarlo. 8 min · Pigmentos</p>
+        </div>
+        <div class="post-list-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="https://www.elempaque.com/es/noticias/como-elegir-el-masterbatch-adecuado-para-su-aplicacion" target="_blank" class="post-list-item">
+        <div class="post-list-num">08</div>
+        <div class="post-list-info">
+          <h4>Certificaciones alimenticias para masterbatch: lo que necesitas saber en México</h4>
+          <p>COFEPRIS, FDA, REACH — guía de certificaciones para packaging de alimentos. 10 min · Regulación</p>
+        </div>
+        <div class="post-list-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="https://chemlogis.com/como-agregar-color-o-aditivos-a-un-plastico-la-respuesta-puede-ser-masterbatch/" target="_blank" class="post-list-item">
+        <div class="post-list-num">09</div>
+        <div class="post-list-info">
+          <h4>El problema del metamerismo: cuando el color "cambia" según la luz</h4>
+          <p>Por qué tu muestra aprobada en gabinete se ve diferente en producción. 6 min · Color Science</p>
+        </div>
+        <div class="post-list-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="https://formaspackgroup.com/masterbatch-el-arte-de-colorear-y-mejorar-plasticos/" target="_blank" class="post-list-item">
+        <div class="post-list-num">10</div>
+        <div class="post-list-info">
+          <h4>Masterbatch fluorescente: usos en señalización, seguridad y packaging de alto impacto</h4>
+          <p>Brilla sin luz ultravioleta y capta la atención al instante. 7 min · Aplicaciones</p>
+        </div>
+        <div class="post-list-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://efficientplasticolors.com/wp-content/uploads/2025/03/Recurso-17-scaled.png"
+             onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span style=\'font-family:Bebas Neue,sans-serif;font-size:1.6rem;color:#1a56d6;letter-spacing:.05em\'>EPC</span>')"
+             alt="EPC">
+        <p style="margin-top:16px">Fabricantes y distribuidores de masterbatch y aditivos para la industria plástica en México. Igualación de color desde 25 kg.</p>
+        <div class="footer-social">
+          <a href="https://efficientplasticolors.com" class="social-btn"><i class="fa-solid fa-globe"></i></a>
+          <a href="https://efficientplasticolors.com/#contacto" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://efficientplasticolors.com/#contacto" class="social-btn"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="https://efficientplasticolors.com/#quienes"><i class="fa-solid fa-chevron-right"></i> Quiénes Somos</a></li>
+          <li><a href="https://efficientplasticolors.com/#productos"><i class="fa-solid fa-chevron-right"></i> Productos</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Blog</a></li>
+          <li><a href="https://efficientplasticolors.com/#contacto"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="https://efficientplasticolors.com/#productos"><i class="fa-solid fa-chevron-right"></i> Masterbatch Color</a></li>
+          <li><a href="https://efficientplasticolors.com/#productos"><i class="fa-solid fa-chevron-right"></i> Masterbatch Blanco</a></li>
+          <li><a href="https://efficientplasticolors.com/#productos"><i class="fa-solid fa-chevron-right"></i> Masterbatch Negro</a></li>
+          <li><a href="https://efficientplasticolors.com/#productos"><i class="fa-solid fa-chevron-right"></i> Aditivos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://efficientplasticolors.com/#contacto"><i class="fa-solid fa-location-dot"></i> México</a></li>
+          <li><a href="https://efficientplasticolors.com/#contacto"><i class="fa-solid fa-phone"></i> Llamar</a></li>
+          <li><a href="https://efficientplasticolors.com/#contacto"><i class="fa-solid fa-envelope"></i> Email</a></li>
+          <li><a href="https://efficientplasticolors.com/#contacto"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <a href="https://efficientplasticolors.com">Efficient Plastic Colors</a>. Todos los derechos reservados.</p>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.2)">Fabricantes de masterbatch y aditivos en México</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+@keyframes epc-blink {
+  0%,100%{opacity:1} 50%{opacity:.3}
+}
+</style>
+
+<script>
+// ── Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('NAV').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── Mobile menu
+document.getElementById('burgerBtn').addEventListener('click', () => {
+  document.getElementById('mobMenu').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click', () => {
+  document.getElementById('mobMenu').classList.remove('open');
+});
+
+// ── Filter buttons: filtran cards Y hacen scroll a la sección
+const sectionMap = {
+  todos:          '#seccion-articulos',
+  color:          '#seccion-articulos',
+  masterbatch:    '#seccion-articulos',
+  sustentabilidad:'#seccion-articulos',
+  industria:      '#seccion-articulos',
+  curiosos:       '#seccion-datos-curiosos',
+  aditivos:       '#seccion-articulos',
+};
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+
+    // Scroll a la sección correspondiente
+    const targetId = sectionMap[filter] || '#seccion-articulos';
+    const targetEl = document.querySelector(targetId);
+    if (targetEl) {
+      const offset = 68 + 56 + 20; // navbar + filterbar + padding
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    // Filtrar cards con animación
+    document.querySelectorAll('.post-card').forEach(card => {
+      const cats = card.dataset.category || '';
+      const match = filter === 'todos' || cats.includes(filter);
+      card.style.transition = 'opacity .3s ease, transform .3s ease';
+      if (match) {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+        card.style.display = 'flex';
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(14px)';
+        setTimeout(() => {
+          const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'todos';
+          if (activeFilter !== 'todos' && !card.dataset.category.includes(activeFilter)) {
+            card.style.display = 'none';
+          }
+        }, 300);
+      }
+    });
+  });
+});
+
+// ── Entrance animation for cards on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.post-card, .curiosity-card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px)';
+  card.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(card);
+});
+</script>
+</body>
+</html>
